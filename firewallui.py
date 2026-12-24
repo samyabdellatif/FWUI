@@ -418,7 +418,7 @@ def gui():
 
     def start():
         if not tools: return status.config(text="ERROR: neither nftables nor iptables is installed.")
-        st["b"] = tools[0]
+        st["b"] = "nftables" if tools[0] == "nft" else tools[0]
         if len(tools) == 2 and not quiet(["iptables", "-V"]).count("nf_tables"):
             if messagebox.askyesno("Backend", "Legacy iptables found. Manage iptables (Yes) or nftables (No)?"):
                 st["b"] = "iptables"

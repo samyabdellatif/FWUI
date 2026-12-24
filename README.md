@@ -2,6 +2,8 @@
 
 A lightweight GUI for **nftables** and **iptables/ip6tables** on Linux. Python 3 + Tkinter, no pip packages.
 
+![FWUI screenshot](FWUI.png)
+
 ## Install
 
     git clone https://github.com/samyabdellatif/FWUI
