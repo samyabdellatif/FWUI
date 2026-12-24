@@ -1,21 +1,28 @@
 # FWUI
 
-A lightweight GUI for **nftables** and **iptables/ip6tables** on Linux. Python 3 + Tkinter, no pip packages.
+A friendly Linux desktop app for managing **nftables** and **iptables/ip6tables**.
 
-![FWUI screenshot](FWUI.png)
+## Screenshots
+
+### Simple mode
+![Simple mode](simple-mode.png)
+
+### Advanced mode
+![Advanced mode](advanced-mode.png)
+
+### Website blocking
+![Website blocking](website-blocking.png)
+
+## Features
+- Guided wizard to allow or block incoming/outgoing traffic by service, port, or IP/network.
+- Plain-language rule descriptions, with an Advanced mode for native firewall rules.
+- Block and manage exact website host names through tagged `/etc/hosts` entries.
+- New firewall changes automatically revert after 20 seconds unless you choose **Keep**.
+- **Save** writes firewall rules to the system startup configuration.
 
 ## Install
 
     git clone https://github.com/samyabdellatif/FWUI
     cd FWUI && sudo ./install.sh
 
-## Safety
-
-- The window runs unprivileged; a helper is started through pkexec (one prompt).
-- Every change reverts unless you press **Keep**.
-- **Save** makes changes persistent (old file kept as `.bak`). Enable your distro's nftables/iptables restore service to load it at boot.
-- iptables-nft tables are read-only in nftables mode.
-
-## Limits
-
-Sets, maps, flowtables and other advanced objects are not edited in the form. Advanced rule matches can be typed as rule text.
+Website blocks apply device-wide and match exact host names. Add names such as `youtube.com` and `www.youtube.com` separately; subdomains, other site services, cached connections, VPNs, or encrypted DNS may bypass them. Remove FWUI-managed entries from **Websites**.
