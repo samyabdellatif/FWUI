@@ -1,6 +1,7 @@
 # FWUI
 
-A friendly Linux desktop app for managing **nftables** and **iptables/ip6tables**.
+A friendly Linux desktop app for managing network traffic and provide simpler experience for non-tech users.
+the app uses **hosts** file besides **nftables** and **iptables/ip6tables** to handle user requests.
 
 ## Screenshots
 
